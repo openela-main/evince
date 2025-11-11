@@ -4,7 +4,7 @@
 
 Name:           evince
 Version:        40.5
-Release:        2%{?dist}
+Release:        4%{?dist}
 Summary:        Document viewer
 
 License:        GPLv2+ and GPLv3+ and LGPLv2+ and MIT and Afmparse
@@ -16,6 +16,10 @@ Patch1:         evince-40.1-covscan.patch
 
 # https://bugzilla.redhat.com/show_bug.cgi?id=2006768
 Patch2:         evince-40.4-quit-shortcut.patch
+
+# https://issues.redhat.com/browse/RHEL-84038
+Patch3:         evince-40.5-launch-pdfs.patch
+Patch4:         evince-40.5-launch-event.patch
 
 BuildRequires:  gcc-c++
 BuildRequires:  gcc
@@ -269,6 +273,14 @@ desktop-file-validate $RPM_BUILD_ROOT%{_datadir}/applications/org.gnome.Evince-p
 %{_mandir}/man1/evince-previewer.1*
 
 %changelog
+* Fri May 30 2025 Marek Kasik <mkasik@redhat.com> - 40.5-4
+- Fix a leak
+- Resolves: RHEL-84038
+
+* Tue May 20 2025 Marek Kasik <mkasik@redhat.com> - 40.5-3
+- Allow launch action to open PDFs
+- Resolves: RHEL-84038
+
 * Tue May 24 2022 Marek Kasik <mkasik@redhat.com> - 40.5-2
 - Fix requirements of evince-nautilus
 - Required by CI
