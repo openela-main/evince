@@ -5,7 +5,7 @@
 
 Name:           evince
 Version:        3.28.4
-Release:        16%{?dist}
+Release:        17%{?dist}
 Summary:        Document viewer
 
 License:        GPLv2+ and GPLv3+ and LGPLv2+ and MIT and Afmparse
@@ -46,6 +46,10 @@ Patch15:        evince-3.28.4-Show-password-dialog-again.patch
 
 # https://bugzilla.redhat.com/show_bug.cgi?id=2008310
 Patch16:        evince-3.28.4-handle-clicks-in-forms.patch
+
+# https://issues.redhat.com/browse/RHEL-184039
+# https://github.com/GNOME/evince/commit/970c219e861a5fcc3e7b9e05bedf18cf0de39245
+Patch17:        evince-3.28.4-CVE-2026-46529.patch
 
 BuildRequires:  pkgconfig(adwaita-icon-theme)
 BuildRequires:  pkgconfig(gio-unix-2.0) >= %{glib2_version}
@@ -275,6 +279,10 @@ desktop-file-validate $RPM_BUILD_ROOT%{_datadir}/applications/evince.desktop
 %{_libdir}/mozilla/plugins/libevbrowserplugin.so
 
 %changelog
+* Tue Jun 16 2026 RHEL Packaging Agent <redhat-ymir-agent@redhat.com> - 3.28.4-17
+- Fix CVE-2026-46529: quote string arguments passed to ev_spawn
+- Resolves: RHEL-184039
+
 * Mon Oct  4 2021 Marek Kasik <mkasik@redhat.com> - 3.28.4-16
 - Allow text entries to handle clicks
 - Resolves: #2008310
