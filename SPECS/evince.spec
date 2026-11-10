@@ -4,7 +4,7 @@
 
 Name:           evince
 Version:        40.5
-Release:        4%{?dist}.1
+Release:        5%{?dist}
 Summary:        Document viewer
 
 License:        GPLv2+ and GPLv3+ and LGPLv2+ and MIT and Afmparse
@@ -21,7 +21,8 @@ Patch2:         evince-40.4-quit-shortcut.patch
 Patch3:         evince-40.5-launch-pdfs.patch
 Patch4:         evince-40.5-launch-event.patch
 
-# https://redhat.atlassian.net/browse/RHEL-184047
+# https://issues.redhat.com/browse/RHEL-184044
+# https://github.com/GNOME/evince/commit/8b111d67ac93415533abb8d8252f92ed350b2afc
 Patch5:         evince-40.5-CVE-2026-46529.patch
 
 BuildRequires:  gcc-c++
@@ -276,9 +277,9 @@ desktop-file-validate $RPM_BUILD_ROOT%{_datadir}/applications/org.gnome.Evince-p
 %{_mandir}/man1/evince-previewer.1*
 
 %changelog
-* Tue Jun 16 2026 Marek Kasik <mkasik@redhat.com> - 40.5-4.el9_8.1
-- Sanitize arguments (CVE-2026-46529)
-- Resolves: RHEL-184047
+* Sun Jun 28 2026 RHEL Packaging Agent <redhat-ymir-agent@redhat.com> - 40.5-5
+- Fix command injection via crafted arguments (CVE-2026-46529)
+- Resolves: RHEL-184044
 
 * Fri May 30 2025 Marek Kasik <mkasik@redhat.com> - 40.5-4
 - Fix a leak
