@@ -5,7 +5,7 @@
 
 Name:           evince
 Version:        3.28.4
-Release:        17%{?dist}
+Release:        19%{?dist}
 Summary:        Document viewer
 
 License:        GPLv2+ and GPLv3+ and LGPLv2+ and MIT and Afmparse
@@ -50,6 +50,10 @@ Patch16:        evince-3.28.4-handle-clicks-in-forms.patch
 # https://issues.redhat.com/browse/RHEL-184039
 # https://github.com/GNOME/evince/commit/970c219e861a5fcc3e7b9e05bedf18cf0de39245
 Patch17:        evince-3.28.4-CVE-2026-46529.patch
+
+# https://issues.redhat.com/browse/RHEL-331060
+# https://gitlab.gnome.org/GNOME/evince/-/commit/cf6dfa30d
+Patch18:        evince-3.28.4-CVE-2026-151237.patch
 
 BuildRequires:  pkgconfig(adwaita-icon-theme)
 BuildRequires:  pkgconfig(gio-unix-2.0) >= %{glib2_version}
@@ -279,6 +283,14 @@ desktop-file-validate $RPM_BUILD_ROOT%{_datadir}/applications/evince.desktop
 %{_libdir}/mozilla/plugins/libevbrowserplugin.so
 
 %changelog
+* Tue Dec 15 2026 Marek Kasik <mkasik@redhat.com> - 3.28.4-19
+- Make it clear that the upstream patch has been modified
+- Resolves: RHEL-331060
+
+* Mon Dec 14 2026 RHEL Packaging Agent <redhat-ymir-agent@redhat.com> - 3.28.4-18
+- CVE-2026-151237 evince: evince: incomplete CVE-2026-46529 fix allows argument injection via desktop field codes in ev_spawn
+- Resolves: RHEL-331060
+
 * Tue Jun 16 2026 RHEL Packaging Agent <redhat-ymir-agent@redhat.com> - 3.28.4-17
 - Fix CVE-2026-46529: quote string arguments passed to ev_spawn
 - Resolves: RHEL-184039
