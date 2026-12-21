@@ -4,7 +4,7 @@
 
 Name:           evince
 Version:        40.5
-Release:        5%{?dist}
+Release:        5%{?dist}.2
 Summary:        Document viewer
 
 License:        GPLv2+ and GPLv3+ and LGPLv2+ and MIT and Afmparse
@@ -24,6 +24,36 @@ Patch4:         evince-40.5-launch-event.patch
 # https://issues.redhat.com/browse/RHEL-184044
 # https://github.com/GNOME/evince/commit/8b111d67ac93415533abb8d8252f92ed350b2afc
 Patch5:         evince-40.5-CVE-2026-46529.patch
+
+# https://issues.redhat.com/browse/RHEL-331067
+# https://gitlab.gnome.org/GNOME/evince/-/commit/cf6dfa30d54b90af03a8fa52481efe792ea0bfd1
+Patch6:         evince-40.5-CVE-2026-151237.patch
+
+# https://issues.redhat.com/browse/RHEL-329594
+# https://gitlab.gnome.org/GNOME/evince/-/commit/d19fae674
+Patch7:         evince-40.5-CVE-2026-149759.patch
+
+# https://issues.redhat.com/browse/RHEL-332194
+# https://gitlab.gnome.org/GNOME/evince/-/commit/2af8b504e
+Patch8:         evince-40.5-CVE-2026-151718-1.patch
+# https://gitlab.gnome.org/GNOME/evince/-/commit/b2501fe8c
+Patch9:         evince-40.5-CVE-2026-151718-2.patch
+# https://gitlab.gnome.org/GNOME/evince/-/commit/33108259a
+Patch10:         evince-40.5-CVE-2026-151718-3.patch
+# https://gitlab.gnome.org/GNOME/evince/-/commit/bc3bb1746
+Patch11:        evince-40.5-CVE-2026-151718-4.patch
+# https://gitlab.gnome.org/GNOME/evince/-/commit/6eccb94
+Patch12:        evince-40.5-CVE-2026-151718-5.patch
+# https://gitlab.gnome.org/GNOME/evince/-/commit/2e9808a
+Patch13:        evince-40.5-CVE-2026-151718-6.patch
+# https://gitlab.gnome.org/GNOME/evince/-/commit/d3f17ad
+Patch14:        evince-40.5-CVE-2026-151718-7.patch
+# https://gitlab.gnome.org/GNOME/evince/-/commit/d1c91c9d
+Patch15:        evince-40.5-CVE-2026-151718-8.patch
+# https://gitlab.gnome.org/GNOME/evince/-/commit/2c3ee1d
+Patch16:        evince-40.5-CVE-2026-151718-test.patch
+# https://gitlab.gnome.org/GNOME/evince/-/commit/b169d3cb
+Patch17:        evince-40.5-CVE-2026-151718-test-2.patch
 
 BuildRequires:  gcc-c++
 BuildRequires:  gcc
@@ -277,6 +307,16 @@ desktop-file-validate $RPM_BUILD_ROOT%{_datadir}/applications/org.gnome.Evince-p
 %{_mandir}/man1/evince-previewer.1*
 
 %changelog
+* Fri Dec 18 2026 Marek Kasik <mkasik@redhat.com> - 40.5-5.el9_9.2
+- CVE-2026-149759 - Validate packed glyphs of PK fonts in the DVI backend
+- CVE-2026-151718 - Reject malformed fonts in the DVI backend
+- Plus related fixes and tests
+- Resolves: RHEL-329594, RHEL-332194
+
+* Mon Dec 14 2026 RHEL Packaging Agent <redhat-ymir-agent@redhat.com> - 40.5-5.1
+- CVE-2026-151237 evince: evince: incomplete CVE-2026-46529 fix allows argument injection via desktop field codes in ev_spawn
+- Resolves: RHEL-331067
+
 * Sun Jun 28 2026 RHEL Packaging Agent <redhat-ymir-agent@redhat.com> - 40.5-5
 - Fix command injection via crafted arguments (CVE-2026-46529)
 - Resolves: RHEL-184044
